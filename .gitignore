@@ -1,0 +1,26 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+.vite/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Database / runtime data
+*.db
+data/uploads/
+
+# Logs / editor / system
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
