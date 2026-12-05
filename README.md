@@ -1,57 +1,5 @@
 # AI Knowledge Assistant
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-Full-stack GPT-style knowledge assistant for 366pi, FloCard, AI, API Testing, policies, FAQs, SOPs, and technical guides.
-
-## Stack
-
-- Backend: FastAPI, Pydantic, MySQL (`mysql-connector-python`) with SQLite fallback for a zero-setup demo
-- Retrieval: deterministic local lexical search, optional `sentence-transformers` + FAISS/Chroma
-- LLM: Ollama when available, configurable OpenAI-compatible provider, and a grounded mock fallback
-- Frontend: React + Vite + TypeScript
-- Attachments: DOCX, XML, PDF, PNG/JPEG with optional OCR
-
-## 1. MySQL Workbench
-
-Create a database and run [`schema.sql`](./schema.sql) in MySQL Workbench. The schema uses InnoDB, utf8mb4, foreign keys, and indexes.
-
-```sql
-CREATE DATABASE ai_knowledge_assistant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-## 2. Backend
-
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-Git Bash optional image OCR install:
-
-```bash
-./.venv/Scripts/python.exe -m pip install pytesseract
-```
-
-Edit `.env` with MySQL credentials. Set `DATABASE_URL=sqlite:///./assistant.db` for a local fallback if MySQL is not running. Then:
-
-```powershell
-python ..\scripts\synth_data.py
-python ..\scripts\ingest.py
-uvicorn app.main:app --reload
-```
-
-Swagger is available at `http://localhost:8000/docs`.
-
-## 3. Frontend
-
-```powershell
-=======
-=======
->>>>>>> 55a9d7e7189d1b6ca27e1f9f1f9f2fe7cf7fa871
 ## Overview
 A full-stack AI-powered Knowledge Assistant designed to help users retrieve information from internal documentation, technical guides, FAQs, policies, and product-related knowledge.
 
@@ -188,36 +136,11 @@ API Documentation: `http://localhost:8000/docs`
 Open another terminal:
 
 ```bash
-<<<<<<< HEAD
->>>>>>> 55a9d7e7189d1b6ca27e1f9f1f9f2fe7cf7fa871
-=======
->>>>>>> 55a9d7e7189d1b6ca27e1f9f1f9f2fe7cf7fa871
 cd frontend
 npm install
 npm run dev
 ```
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-Open `http://localhost:5173`. The Vite proxy forwards `/api` to FastAPI.
-
-## 4. Test the important paths
-
-1. Create a chat and use the starter prompts for each domain.
-2. Upload `.docx`, `.pdf`, `.csv`, `.xlsx`, `.xls`, `.xml`, `.png`, or `.jpg` from the composer.
-3. Ask a document-specific question and expand citations.
-4. Ask the exact question again: the response is served from `query_cache`, shows `0 tokens · Cached / Same Context`, and increments cache hit count.
-5. Use the chat menu to export DOCX/XLSX.
-6. Use “Re-index knowledge” after changing files in `data/`.
-
-## Configuration
-
-See `backend/.env.example`. `LLM_PROVIDER=mock` is safe for a fully local demo. `ollama` uses `OLLAMA_BASE_URL` and `OLLAMA_MODEL`; `openai_compatible` uses `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL`.
-
-The mock provider is intentionally grounded: it summarizes retrieved excerpts and returns citations, so the complete UI/API flow can be evaluated before connecting an LLM.
-=======
-=======
->>>>>>> 55a9d7e7189d1b6ca27e1f9f1f9f2fe7cf7fa871
 Frontend: `http://localhost:5173`
 
 ## Important API Endpoints
@@ -251,7 +174,3 @@ Frontend: `http://localhost:5173`
 **Backend:** Python & FastAPI  
 **Frontend:** React & TypeScript  
 **Database:** MySQL / SQLite
-<<<<<<< HEAD
->>>>>>> 55a9d7e7189d1b6ca27e1f9f1f9f2fe7cf7fa871
-=======
->>>>>>> 55a9d7e7189d1b6ca27e1f9f1f9f2fe7cf7fa871
